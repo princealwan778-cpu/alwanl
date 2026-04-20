@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TopUpDiamond - Top Up Diamond Game via WhatsApp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            min-height: 100vh;
+            padding: 24px 16px 48px;
+        }
+
+        /* Container utama */
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(18, 25, 45, 0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* Header */
+        .header {
+            background: radial-gradient(circle at 20% 30%, #1f2b48, #0f1428);
+            padding: 28px 20px 24px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.9);
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFE6B0, #FFB337);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            color: #b9c7d9;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .whatsapp-badge {
+            background: #25D36620;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #25D366;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* User info area */
+        .user-info {
+            background: #0e1627;
+            margin: 20px 20px 0 20px;
+            padding: 14px 18px;
+            border-radius: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: inset 0 1px 2px #ffffff0d, 0 6px 12px -8px black;
+        }
+
+        .input-group {
+            flex: 2;
+            min-width: 150px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8d9bb0;
+            margin-bottom: 4px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            background: #1a1f32;
+            border: 1px solid #2c3448;
+            padding: 10px 12px;
+            border-radius: 24px;
+            color: white;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: #FFC347;
+            box-shadow: 0 0 0 2px #FFB34730;
+        }
+
+        /* Daftar Diamond Packages */
+        .section-title {
+            padding: 24px 20px 12px 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ffde9c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .diamond-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 14px;
+            padding: 0 20px;
+        }
+
+        .diamond-card {
+            background: linear-gradient(145deg, #131b2f, #0e1324);
+            border-radius: 28px;
+            padding: 16px 8px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #2a344a;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .diamond-card.active {
+            border: 2px solid #ffb984;
+            background: linear-gradient(145deg, #1e2942, #12192f);
+            box-shadow: 0 0 12px rgba(255, 180, 71, 0.5);
+            transform: scale(0.98);
+        }
+
+        .diamond-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .diamond-amount {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: white;
+        }
+
+        .diamond-price {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #FFD966;
+            margin-top: 6px;
+        }
+
+        .bonus-tag {
+            background: #ff880ccc;
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 8px;
+            color: #1f1a0c;
+            font-weight: bold;
+        }
+
+        /* Metode Pembayaran */
+        .payment-methods {
+            padding: 8px 20px 20px 20px;
+        }
+
+        .payment-option {
+            background: #0f1425;
+            border-radius: 60px;
+            padding: 12px 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid #262e44;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+
+        .payment-option.selected {
+            border: 2px solid #ffb347;
+            background: #1a213b;
+        }
+
+        .payment-emoji {
+            font-size: 1.6rem;
+        }
+
+        .payment-name {
+            flex: 1;
+            font-weight: 500;
+            color: #eef3ff;
+        }
+
+        .payment-desc {
+            font-size: 0.7rem;
+            color: #9aa9c2;
+        }
+
+        .radio-custom {
+            width: 20px;
+            height: 20px;
+            border-radius: 20px;
+            border: 2px solid #ffb347;
+            background: transparent;
+            display: inline-block;
+        }
+
+        .payment-option.selected .radio-custom {
+            background: #ffb347;
+            box-shadow: inset 0 0 0 3px #0f1425;
+        }
+
+        /* Ringkasan & Tombol */
+        .order-summary {
+            background: #0b0f1c;
+            margin: 16px 20px 20px 20px;
+            padding: 18px;
+            border-radius: 32px;
+            border-top: 1px solid #ffb34740;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .summary-total {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #ffcf7a;
+            border-top: 1px dashed #2f3a5a;
+            padding-top: 12px;
+            margin-top: 6px;
+        }
+
+        .btn-order {
+            background: linear-gradient(95deg, #25D366, #128C7E);
+            width: 100%;
+            border: none;
+            padding: 16px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+        }
+
+        .btn-order:hover {
+            transform: scale(1.02);
+            filter: brightness(1.05);
+            background: linear-gradient(95deg, #31da72, #14a37a);
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #5e6e8f;
+            padding: 20px 20px 24px;
+        }
+
+        /* Notifikasi */
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293bdd;
+            backdrop-filter: blur(12px);
+            color: #ffdfa5;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            z-index: 999;
+            pointer-events: none;
+            transition: 0.2s;
+            border: 1px solid #ffb347;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>✨ TOPUP DIAMOND ✨</h1>
+        <p>
+            <span class="whatsapp-badge">
+                💬 Pesan via WhatsApp | Fast Response
+            </span>
+        </p>
+    </div>
+
+    <div class="user-info">
+        <div class="input-group">
+            <label>📱 ID GAME / User ID</label>
+            <input type="text" id="gameId" placeholder="Contoh: 1234567890" value="MLBB_210987">
+        </div>
+        <div class="input-group">
+            <label>🎮 Nama Game (opsional)</label>
+            <input type="text" id="gameName" placeholder="Mobile Legends, FF, dll" value="Mobile Legends">
+        </div>
+    </div>
+
+    <div class="section-title">
+        <span>💎</span> Pilih Nominal Diamond
+    </div>
+    <div class="diamond-grid" id="diamondGrid">
+        <!-- Data diamond diisi JS -->
+    </div>
+
+    <div class="section-title">
+        <span>💳</span> Metode Pembayaran
+    </div>
+    <div class="payment-methods" id="paymentMethodsContainer">
+        <!-- Dynamic dari JS -->
+    </div>
+
+    <!-- Ringkasan Pesanan -->
+    <div class="order-summary">
+        <div class="summary-row">
+            <span>💎 Diamond dipilih:</span>
+            <span id="selectedDiamondAmount">0</span>
+        </div>
+        <div class="summary-row">
+            <span>💰 Harga:</span>
+            <span id="selectedPriceDisplay">Rp 0</span>
+        </div>
+        <div class="summary-row">
+            <span>💳 Metode Bayar:</span>
+            <span id="selectedPaymentDisplay">Belum pilih</span>
+        </div>
+        <div class="summary-row summary-total">
+            <span>Total Tagihan:</span>
+            <span id="totalPriceDisplay">Rp 0</span>
+        </div>
+        <button class="btn-order" id="orderWhatsappBtn">
+            💬 ORDER VIA WHATSAPP → 
+        </button>
+    </div>
+    <div class="footer-note">
+        ⚡ Proses cepat. Setelah order, admin akan mengirim instruksi pembayaran & konfirmasi top up.
+    </div>
+</div>
+
+<script>
+    // Daftar paket diamond (game populer seperti ML, FF, PUBG Mobile dll)
+    const diamondPackages = [
+        { diamonds: 50, price: 15000, bonus: null },
+        { diamonds: 100, price: 28000, bonus: "+5 Bonus" },
+        { diamonds: 250, price: 68000, bonus: "+15 Bonus" },
+        { diamonds: 500, price: 135000, bonus: "+30 Bonus" },
+        { diamonds: 1000, price: 265000, bonus: "+80 Bonus" },
+        { diamonds: 2000, price: 520000, bonus: "+200 Bonus" },
+        { diamonds: 5000, price: 1250000, bonus: "+600 Bonus (Hemat!)" }
+    ];
+
+    // Daftar metode pembayaran
+    const paymentMethods = [
+        { id: "qris", name: "QRIS (Semua Bank + E-Wallet)", emoji: "📱", desc: "Scan via Dana, OVO, LinkAja, dll" },
+        { id: "bca", name: "Bank BCA", emoji: "🏦", desc: "Virtual Account / Transfer" },
+        { id: "mandiri", name: "Bank Mandiri", emoji: "🏧", desc: "Transfer Online" },
+        { id: "gopay", name: "GoPay / Dana", emoji: "💚", desc: "E-wallet instant" }
+    ];
+
+    // State
+    let selectedDiamondIndex = 2; // default 250 diamond (index 2)
+    let selectedPaymentId = "qris";
+
+    // Helper format Rupiah
+    function formatRupiah(angka) {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+    }
+
+    // Render diamond cards
+    function renderDiamondGrid() {
+        const grid = document.getElementById('diamondGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        diamondPackages.forEach((pkg, idx) => {
+            const card = document.createElement('div');
+            card.className = `diamond-card ${selectedDiamondIndex === idx ? 'active' : ''}`;
+            card.setAttribute('data-index', idx);
+            const bonusHtml = pkg.bonus ? `<div class="bonus-tag">🎁 ${pkg.bonus}</div>` : '';
+            card.innerHTML = `
+                <div class="diamond-icon">💎</div>
+                <div class="diamond-amount">${pkg.diamonds.toLocaleString()}</div>
+                <div class="diamond-price">${formatRupiah(pkg.price)}</div>
+                ${bonusHtml}
+            `;
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                selectedDiamondIndex = idx;
+                renderDiamondGrid();      // re-render active state
+                renderPaymentMethods();   // keep but not needed actually, tapi update summary
+                updateSummary();
+            });
+            grid.appendChild(card);
+        });
+    }
+
+    // Render payment options
+    function renderPaymentMethods() {
+        const container = document.getElementById('paymentMethodsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        paymentMethods.forEach(method => {
+            const isSelected = selectedPaymentId === method.id;
+            const optionDiv = document.createElement('div');
+            optionDiv.className = `payment-option ${isSelected ? 'selected' : ''}`;
+            optionDiv.setAttribute('data-payment-id', method.id);
+            optionDiv.innerHTML = `
+                <div class="payment-emoji">${method.emoji}</div>
+                <div class="payment-name">
+                    ${method.name}
+                    <div class="payment-desc">${method.desc}</div>
+                </div>
+                <div class="radio-custom"></div>
+            `;
+            optionDiv.addEventListener('click', () => {
+                selectedPaymentId = method.id;
+                renderPaymentMethods();
+                updateSummary();
+            });
+            container.appendChild(optionDiv);
+        });
+    }
+
+    // Update ringkasan
+    function updateSummary() {
+        const selected = diamondPackages[selectedDiamondIndex];
+        if (!selected) return;
+        const diamondAmount = selected.diamonds;
+        const price = selected.price;
+        const bonus = selected.bonus ? ` (${selected.bonus})` : '';
+        document.getElementById('selectedDiamondAmount').innerHTML = `${diamondAmount.toLocaleString()} 💎${bonus}`;
+        document.getElementById('selectedPriceDisplay').innerHTML = formatRupiah(price);
+        const selectedMethod = paymentMethods.find(m => m.id === selectedPaymentId);
+        document.getElementById('selectedPaymentDisplay').innerHTML = selectedMethod ? selectedMethod.name : '-';
+        document.getElementById('totalPriceDisplay').innerHTML = formatRupiah(price);
+    }
+
+    // Fungsi membuat pesan WhatsApp
+    function generateWhatsAppMessage() {
+        const gameId = document.getElementById('gameId').value.trim();
+        const gameNameInput = document.getElementById('gameName').value.trim();
+        const gameTitle = gameNameInput || "Game Mobile";
+        
+        if (!gameId) {
+            return null; // ID game harus diisi
+        }
+        
+        const selectedDiamond = diamondPackages[selectedDiamondIndex];
+        const diamondQty = selectedDiamond.diamonds;
+        const price = selectedDiamond.price;
+        const bonusText = selectedDiamond.bonus ? ` (+${selectedDiamond.bonus})` : '';
+        const method = paymentMethods.find(m => m.id === selectedPaymentId);
+        const methodName = method ? method.name : "Tidak ditentukan";
+        
+        const tanggal = new Date().toLocaleString('id-ID');
+        
+        let message = `*🛒 ORDER TOPUP DIAMOND* 🎮%0A`;
+        message += `────────────────%0A`;
+        message += `🎮 *Game:* ${gameTitle}%0A`;
+        message += `🆔 *ID Player:* ${gameId}%0A`;
+        message += `💎 *Diamond:* ${diamondQty.toLocaleString()} pcs${bonusText}%0A`;
+        message += `💰 *Harga:* ${formatRupiah(price)}%0A`;
+        message += `💳 *Metode Pembayaran:* ${methodName}%0A`;
+        message += `────────────────%0A`;
+        message += `📌 *Total Tagihan:* ${formatRupiah(price)}%0A`;
+        message += `⏱️ *Waktu order:* ${tanggal}%0A`;
+        message += `%0A`;
+        message += `_Pesan otomatis dari sistem TopUpDiamond_%0A`;
+        message += `💬 Mohon konfirmasi pembayaran setelah transfer. Terima kasih! 🙏`;
+        
+        return message;
+    }
+
+    // Event order via WhatsApp
+    function orderViaWhatsApp() {
+        const gameId = document.getElementById('gameId').value.trim();
+        if (!gameId) {
+            showToastMessage("⚠️ Masukkan ID Game terlebih dahulu!", 2500);
+            return;
+        }
+        
+        const message = generateWhatsAppMessage();
+        if (!message) return;
+        
+        // Nomor WhatsApp toko (GANTI DENGAN NOMOR ADMIN ASLI)
+        // Contoh: 6281234567890 (gunakan nomor dengan kode negara, tanpa '+')
+        const adminPhone = "623188879430"; // <-- GANTI DENGAN NOMOR WHATSAPP TOKO ANDA
+        
+        // Jika ingin demo/testing, gunakan nomor dummy atau bisa juga nomor testing
+        // Pastikan menggunakan format internasional (contoh 62 untuk Indonesia)
+        // Untuk keperluan demo, kita pakai nomor yang bisa diisi, tapi sebaiknya user mengganti sendiri.
+        // Tapi karena ini template, beri catatan di footer dan bisa diubah developer.
+        
+        const url = `https://wa.me/${adminPhone}?text=${message}`;
+        window.open(url, '_blank');
+        showToastMessage("📱 Membuka WhatsApp... Kirim pesanan ya!", 2000);
+    }
+    
+    // Toast sederhana
+    let toastTimeout = null;
+    function showToastMessage(msg, duration = 2000) {
+        let toast = document.querySelector('.toast-msg');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.className = 'toast-msg';
+            document.body.appendChild(toast);
+        }
+        toast.innerText = msg;
+        toast.style.opacity = '1';
+        toast.style.transform = 'translateX(-50%) translateY(0px)';
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateX(-50%) translateY(20px)';
+        }, duration);
+    }
+
+    // Event binding setelah render
+    function init() {
+        renderDiamondGrid();
+        renderPaymentMethods();
+        updateSummary();
+        
+        const orderBtn = document.getElementById('orderWhatsappBtn');
+        if (orderBtn) {
+            orderBtn.addEventListener('click', orderViaWhatsApp);
+        }
+        
+        // Ketika user mengubah input ID Game atau nama, langsung update summary tidak perlu, tapi tetap untuk pesan
+        const gameIdInput = document.getElementById('gameId');
+        const gameNameInput = document.getElementById('gameName');
+        const refreshSummary = () => updateSummary();
+        gameIdInput.addEventListener('input', refreshSummary);
+        gameNameInput.addEventListener('input', refreshSummary);
+    }
+    
+    init();
+</script>
+
+<!-- Catatan untuk developer / pemilik toko:
+    1. Ganti nomor WhatsApp admin pada variabel adminPhone (line 292) dengan nomor asli toko (contoh: 628xxxx).
+    2. Harga dan paket diamond bisa disesuaikan di array diamondPackages.
+    3. Metode pembayaran bisa ditambah / diubah di array paymentMethods.
+    4. Tampilan fully responsive dan siap pakai.
+-->
+</body>
+</html>
